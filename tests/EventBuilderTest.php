@@ -93,6 +93,38 @@ class EventBuilderTest extends EventTestCase {
 		$this->assertArrayNotHasKey( 'dateConfirmed', $event );
 	}
 
+	public function test_equipment_saved_as_a_requirement_moves_to_the_equipment_list() {
+		$old = array(
+			'startDate' => '2027-05-16',
+			'races'     => array(
+				array(
+					'key'          => 'a',
+					'name'         => 'A',
+					'requirements' => array(
+						array( 'type' => 'equipment', 'description' => 'Headlamp', 'url' => 'https://race.example/gear', 'optional' => false ),
+						array( 'type' => 'insurance', 'description' => '', 'url' => '', 'optional' => false ),
+						array( 'type' => 'equipment', 'description' => '', 'url' => '', 'optional' => true ),
+					),
+				),
+			),
+		);
+		$expected = array(
+			array( 'name' => 'Headlamp', 'rule' => 'mandatory', 'description' => 'https://race.example/gear' ),
+			array( 'name' => 'Equipment', 'rule' => 'recommended' ),
+		);
+		$id = $this->create_event( array() );
+		update_post_meta( $id, Events::DATA, $old );
+		$before = $this->feed()['events'][0];
+		$this->assertSame( $expected, $before['races'][0]['equipment'] );
+		$this->assertSame( array( 'insurance' ), array_column( $before['races'][0]['eligibility']['requirements'], 'type' ) );
+
+		Events::save( $id, Events::data( $id ) );
+		$this->assertSame( $before, $this->feed()['events'][0], 'saving changes nothing' );
+
+		Events::save( $id, $old );
+		$this->assertSame( $before, $this->feed()['events'][0], 'an import of old values gives the same' );
+	}
+
 	/** Keeps marathon.json complete, so that every field is checked against the schemas. */
 	public function test_example_fills_in_every_field() {
 		$this->assertSame( array(), $this->missing( Fields::all(), array( $this->marathon() ), '' ) );
