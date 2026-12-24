@@ -304,6 +304,44 @@
         "relay"
       ]
     },
+    "sportType": {
+      "description": "Sport as a fixed value, for filters. Known values: running, trailRunning, walking, nordicWalking, hiking, dogRun, obstacleCourse, fitnessRacing, orienteering, cycling, mountainBiking, gravelBiking, cycloCross, triathlon, duathlon, aquathlon, aquabike, swimrun, bikeAndRun, adventureRace, swimming, kayaking, canoeing, standUpPaddling, crossCountrySkiing, skiMountaineering, iceSkating, inlineSkating. Readers accept values that are not listed.",
+      "type": "string",
+      "minLength": 1
+    },
+    "participantRange": {
+      "description": "Number of participants. Give the same min and max when the number is exact.",
+      "type": "object",
+      "properties": {
+        "min": {
+          "description": "Lowest number.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "description": "Highest number.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "year": {
+          "description": "Edition that the numbers are from. Without it, what is expected for this one.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "min"
+          ]
+        },
+        {
+          "required": [
+            "max"
+          ]
+        }
+      ]
+    },
     "timeWindow": {
       "type": "object",
       "properties": {
@@ -395,7 +433,7 @@
             ],
             "properties": {
               "type": {
-                "description": "Such as medicalCertificate, federationLicence, qualifyingTime or insurance.",
+                "description": "What has to be shown. Known values: medicalCertificate, healthAttestation, federationLicence, federationMembership, parentalConsent, qualifyingTime, priorResult, identityDocument, insurance. Readers accept values that are not listed.",
                 "type": "string",
                 "minLength": 1
               },
@@ -487,6 +525,11 @@
         },
         "availability": {
           "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/availability"
+        },
+        "salesChannel": {
+          "description": "Where this price can be bought. Without it, online. Known values: online, onSite. Readers accept values that are not listed.",
+          "type": "string",
+          "minLength": 1
         },
         "quantity": {
           "description": "Places or items on sale at this price, when the tier is limited by number.",

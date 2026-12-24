@@ -3,6 +3,7 @@
 namespace Sportic\OmniEvent\WordPress\Tests;
 
 use Sportic\OmniEvent\WordPress\Event_Builder;
+use Sportic\OmniEvent\WordPress\Events;
 use Sportic\OmniEvent\WordPress\Fields;
 
 class EventBuilderTest extends EventTestCase {
@@ -41,6 +42,73 @@ class EventBuilderTest extends EventTestCase {
 		$this->assertSame( array( true, false ), array_column( $option['offers'][1]['priceComponents'], 'included' ) );
 		$this->assertSame( '0.00', $event['registrationOptions'][1]['offers'][0]['price']['value'] );
 		$this->assertSame( array( array( 'ref' => $half['id'] ) ), $event['products'][0]['appliesTo'] );
+	}
+
+	public function test_what_calendars_show_and_filter_on() {
+		$this->create_event( $this->marathon() );
+		$event = $this->feed()['events'][0];
+		$half  = $event['races'][0];
+		$ref   = array( array( 'ref' => $half['id'] ) );
+
+		$this->assertFalse( $event['dateConfirmed'] );
+		$this->assertSame( 'running', $event['sportType'] );
+		$this->assertSame( array( 'min' => 5000, 'max' => 9999, 'year' => 2026 ), $event['participantRange'] );
+		$this->assertSame( array( 'finisherMedal', 'toilets', 'finisherShirt', 'bagDrop' ), array_column( $event['services'], 'type' ), 'bag drop only once' );
+		$this->assertSame( $ref, $event['services'][2]['appliesTo'] );
+		$this->assertSame( array( true, true, false ), array_column( $event['policies'], 'allowed' ) );
+		$this->assertSame( '2027-03-01T00:00:00+02:00', $event['policies'][0]['deadline'] );
+		$this->assertSame( 50, $event['policies'][0]['refundPercentage'] );
+		$this->assertSame( '5.00', $event['policies'][1]['fee']['value'] );
+		$this->assertSame( $ref, $event['policies'][1]['appliesTo'] );
+
+		$this->assertTrue( $half['competitive'] );
+		$this->assertFalse( $half['dogsAllowed'] );
+		$this->assertArrayNotHasKey( 'dogsAllowed', $event['races'][1], 'not answered is not no' );
+		$this->assertSame( 'Arcul de Triumf', $half['finishLocation']['name'] );
+		$this->assertSame( 'PT1H45M', $half['pacers'][0]['targetTime'] );
+		$this->assertSame( array( 'water', 'food' ), $half['aidStations'][0]['provides'] );
+		$this->assertSame( 1.5, $half['qualifiesFor'][0]['points'] );
+		$this->assertSame( array( 'urban', 'park' ), $half['course']['environments'] );
+		$this->assertSame( 'lottery', $event['registrationOptions'][0]['entryMethod'] );
+		$this->assertSame( 'onSite', $event['registrationOptions'][0]['offers'][1]['salesChannel'] );
+	}
+
+	public function test_rows_with_only_the_first_choice_are_kept() {
+		list( $event ) = $this->build(
+			array(
+				'startDate' => '2027-05-16',
+				'policies'  => array( array( 'type' => 'refund' ) ),
+				'races'     => array( array( 'key' => 'a', 'name' => 'A', 'requirements' => array( array( 'type' => 'medicalCertificate' ) ) ) ),
+			)
+		);
+		$this->assertSame( array( array( 'type' => 'refund', 'allowed' => true ) ), $event['policies'] );
+		$this->assertCount( 1, $event['races'][0]['eligibility']['requirements'] );
+	}
+
+	public function test_event_saved_by_an_older_version_stays_valid() {
+		$id = $this->create_event( array() );
+		update_post_meta( $id, Events::DATA, array( 'startDate' => '2027-05-16', 'races' => array( array( 'key' => 'a', 'name' => 'A' ) ) ) );
+		$event = $this->feed()['events'][0];
+		$this->assertSame( array( 'id', 'name' ), array_keys( $event['races'][0] ) );
+		$this->assertArrayNotHasKey( 'dateConfirmed', $event );
+	}
+
+	/** Keeps marathon.json complete, so that every field is checked against the schemas. */
+	public function test_example_fills_in_every_field() {
+		$this->assertSame( array(), $this->missing( Fields::all(), array( $this->marathon() ), '' ) );
+	}
+
+	private function missing( array $fields, array $rows, string $path ): array {
+		$missing = array();
+		foreach ( $fields as $field ) {
+			$values = array_filter( array_column( $rows, $field['key'] ) );
+			if ( ! $values ) {
+				$missing[] = $path . $field['key'];
+			} elseif ( 'group' === $field['type'] ) {
+				$missing = array_merge( $missing, $this->missing( $field['fields'], array_merge( ...array_values( $values ) ), $path . $field['key'] . '.' ) );
+			}
+		}
+		return $missing;
 	}
 
 	public function test_no_field_of_the_editor_is_forgotten() {
@@ -83,7 +151,13 @@ class EventBuilderTest extends EventTestCase {
 			'duration'             => array( array( 'races' => array( array( 'timeLimit' => '3h' ) ) ), 'Time limit' ),
 			'race without name'    => array( array( 'races' => array( array( 'name' => '' ) ) ), 'only for races that are no longer in the file' ),
 			'question'             => array( array( 'questions' => array( array( 'choices' => array( array( 'label' => '' ) ) ) ) ), 'no choices' ),
-			'waiver'               => array( array( 'waivers' => array( array( 'text' => '' ) ) ), 'no address and no text' ),
+			'refund above 100'     => array( array( 'policies' => array( array( 'refundPercentage' => '150' ) ) ), 'Part paid back' ),
+			'other service'        => array( array( 'serviceDetails' => array( array( 'type' => 'other', 'name' => '' ) ) ), 'has no name' ),
+			'participants'         => array( array( 'participantsMax' => '10' ), 'highest number of participants' ),
+			'travel'               => array( array( 'travel' => array( array( 'description' => '', 'url' => '' ) ) ), 'no address and no text' ),
+			'pacer'                => array( array( 'races' => array( array( 'pacers' => array( array( 'targetTime' => 'fast' ) ) ) ) ), 'Finish time' ),
+			'aid station'          => array( array( 'races' => array( array( 'aidStations' => array( array( 'name' => '', 'distance' => '' ) ) ) ) ), 'no name and no distance' ),
+			'waiver'               => array( array( 'waivers' => array( array( 'text' => '', 'url' => '' ) ) ), 'no address and no text' ),
 		);
 	}
 
