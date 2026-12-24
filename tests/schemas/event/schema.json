@@ -1,0 +1,415 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/event/schema.json",
+  "title": "OmniEvent event",
+  "description": "One dated edition of an event, with its races, entry options and fees.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "startDate",
+    "eventStatus"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+    },
+    "dateModified": {
+      "description": "When any published value of this event last changed. Required inside a feed.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+        }
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "description": "Plain text.",
+      "type": "string"
+    },
+    "url": {
+      "description": "Page for people.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+        }
+      ]
+    },
+    "language": {
+      "description": "Language of name, description and all other text outside translations.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/language"
+        }
+      ]
+    },
+    "startDate": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/date"
+    },
+    "endDate": {
+      "description": "Last day. Same as startDate, or left out, for a one-day event.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/date"
+        }
+      ]
+    },
+    "previousStartDate": {
+      "description": "Original date, when eventStatus is EventRescheduled or EventPostponed.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/date"
+        }
+      ]
+    },
+    "timeZone": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/timeZone"
+    },
+    "eventStatus": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/eventStatus"
+    },
+    "eventAttendanceMode": {
+      "type": "string",
+      "enum": [
+        "OfflineEventAttendanceMode",
+        "OnlineEventAttendanceMode",
+        "MixedEventAttendanceMode"
+      ]
+    },
+    "sport": {
+      "description": "Main sport of the event.",
+      "type": "string"
+    },
+    "series": {
+      "description": "The recurring event that this edition belongs to.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+        }
+      }
+    },
+    "location": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/place"
+    },
+    "organizer": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/organization"
+    },
+    "images": {
+      "description": "Most important first.",
+      "type": "array",
+      "items": {
+        "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+      }
+    },
+    "registrationUrl": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+    },
+    "registrationWindow": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/timeWindow"
+    },
+    "races": {
+      "type": "array",
+      "items": {
+        "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/race/schema.json"
+      }
+    },
+    "registrationOptions": {
+      "type": "array",
+      "items": {
+        "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/registration-option/schema.json"
+      }
+    },
+    "schedule": {
+      "description": "Program besides race starts, such as bib pickup.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "startTime"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startTime": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+          },
+          "endTime": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+          },
+          "location": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/place"
+          },
+          "description": {
+            "type": "string"
+          },
+          "translations": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+          }
+        }
+      }
+    },
+    "products": {
+      "description": "Extras sold with an entry, such as a T-shirt.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+            }
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "availability": {
+                  "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/availability"
+                }
+              }
+            }
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/offer"
+            }
+          },
+          "appliesTo": {
+            "description": "Races or registration options it applies to. Without it, the whole event.",
+            "type": "array",
+            "items": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/reference"
+            }
+          },
+          "externalIdentifiers": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+          },
+          "extensions": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+          },
+          "translations": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+          }
+        }
+      }
+    },
+    "questions": {
+      "description": "What a registration form has to ask.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "number",
+              "date",
+              "boolean",
+              "singleChoice",
+              "multipleChoice"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "translations": {
+                  "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+                }
+              }
+            }
+          },
+          "appliesTo": {
+            "description": "Races or registration options it applies to. Without it, the whole event.",
+            "type": "array",
+            "items": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/reference"
+            }
+          },
+          "externalIdentifiers": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+          },
+          "extensions": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+          },
+          "translations": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+          }
+        },
+        "if": {
+          "properties": {
+            "type": {
+              "enum": [
+                "singleChoice",
+                "multipleChoice"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "options"
+          ]
+        }
+      }
+    },
+    "waivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string"
+          },
+          "url": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+          },
+          "text": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "appliesTo": {
+            "description": "Races or registration options it applies to. Without it, the whole event.",
+            "type": "array",
+            "items": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/reference"
+            }
+          },
+          "translations": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "url"
+            ]
+          },
+          {
+            "required": [
+              "text"
+            ]
+          }
+        ]
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rel",
+          "url"
+        ],
+        "properties": {
+          "rel": {
+            "description": "Such as rules, results, gallery or livestream.",
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "externalIdentifiers": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+    },
+    "extensions": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+    },
+    "translations": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+    }
+  }
+}

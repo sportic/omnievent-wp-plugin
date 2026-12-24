@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/feed/schema.json",
+  "title": "OmniEvent feed",
+  "description": "The file an event site publishes and points to from its pages. See docs/publishing.md.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "url",
+    "dateModified"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/schemaVersion"
+    },
+    "url": {
+      "description": "Address of this file.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+        }
+      ]
+    },
+    "dateModified": {
+      "description": "When anything in this file last changed. Never earlier than the dateModified of an entry below.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+        }
+      ]
+    },
+    "generator": {
+      "description": "Software that wrote the file.",
+      "type": "string"
+    },
+    "publisher": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/organization"
+    },
+    "events": {
+      "description": "Complete events.",
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/event/schema.json"
+          },
+          {
+            "required": [
+              "dateModified"
+            ],
+            "properties": {
+              "participants": false,
+              "registrations": false,
+              "orders": false
+            }
+          }
+        ]
+      }
+    },
+    "feeds": {
+      "description": "Other feed files of the same site, like a sitemap index. A listed file has events and no feeds of its own.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "dateModified"
+        ],
+        "properties": {
+          "url": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+          },
+          "dateModified": {
+            "description": "The dateModified of that file.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "events"
+      ]
+    },
+    {
+      "required": [
+        "feeds"
+      ]
+    }
+  ]
+}

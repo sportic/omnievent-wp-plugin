@@ -1,0 +1,281 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/race/schema.json",
+  "title": "OmniEvent race",
+  "description": "One competition within an event, such as the half marathon.",
+  "type": "object",
+  "required": [
+    "id",
+    "name"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "url": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+    },
+    "eventStatus": {
+      "description": "Only when it differs from the event, such as one cancelled distance.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/eventStatus"
+        }
+      ]
+    },
+    "sport": {
+      "description": "Such as Running, Triathlon or Cycling.",
+      "type": "string",
+      "minLength": 1
+    },
+    "discipline": {
+      "description": "Such as Trail running or Road cycling.",
+      "type": "string"
+    },
+    "distance": {
+      "description": "Total distance. Leave out for races defined by time.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/length"
+        }
+      ]
+    },
+    "duration": {
+      "description": "Fixed length of a race defined by time, such as PT24H.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/duration"
+        }
+      ]
+    },
+    "startTime": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+    },
+    "endTime": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+    },
+    "participationWindow": {
+      "description": "Days on which a virtual or flexible race can be completed.",
+      "type": "object",
+      "required": [
+        "startDate",
+        "endDate"
+      ],
+      "properties": {
+        "startDate": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/date"
+        },
+        "endDate": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/date"
+        }
+      }
+    },
+    "completionEvidence": {
+      "description": "How a virtual result is proven, such as participant-reported.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "location": {
+      "description": "Start area, only when it differs from the event.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/place"
+        }
+      ]
+    },
+    "participation": {
+      "description": "Default for the race. A registration option can differ.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/participation"
+        }
+      ]
+    },
+    "waves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startTime": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+          },
+          "capacity": {
+            "description": "Places in the wave.",
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "segments": {
+      "description": "Multisport legs or relay legs, in order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "discipline"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "discipline": {
+            "description": "Such as swimming, cycling or running.",
+            "type": "string",
+            "minLength": 1
+          },
+          "distance": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/length"
+          },
+          "course": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/course/schema.json"
+          }
+        }
+      }
+    },
+    "course": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/course/schema.json"
+    },
+    "cutoffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "checkpoint"
+        ],
+        "properties": {
+          "checkpoint": {
+            "type": "string",
+            "minLength": 1
+          },
+          "distance": {
+            "description": "Distance from the start.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/length"
+              }
+            ]
+          },
+          "timeLimit": {
+            "description": "Time allowed since the start.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/duration"
+              }
+            ]
+          },
+          "time": {
+            "description": "Clock time of the cutoff.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+              }
+            ]
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "timeLimit"
+            ]
+          },
+          {
+            "required": [
+              "time"
+            ]
+          }
+        ]
+      }
+    },
+    "timeLimit": {
+      "description": "Time allowed to finish.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/duration"
+        }
+      ]
+    },
+    "capacity": {
+      "description": "Places in the race.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "waitlistPolicy": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+        }
+      }
+    },
+    "eligibility": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/eligibility"
+    },
+    "categories": {
+      "description": "Ranking categories, such as Women 35-39.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "division": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/division"
+          },
+          "ageRules": {
+            "type": "array",
+            "items": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/ageRule"
+            }
+          },
+          "translations": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+          }
+        }
+      }
+    },
+    "externalIdentifiers": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+    },
+    "extensions": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+    },
+    "translations": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+    }
+  }
+}

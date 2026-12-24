@@ -1,0 +1,79 @@
+#omnievent-editor {
+	margin-top: 20px;
+}
+
+#omnievent-editor .postbox-header h2 {
+	padding: 8px 12px;
+	font-size: 14px;
+	cursor: default;
+}
+
+.omnievent-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 14px 16px;
+	padding-top: 8px;
+}
+
+.omnievent-field.is-wide,
+.omnievent-more,
+.omnievent-group {
+	grid-column: 1 / -1;
+}
+
+.omnievent-field .omnievent-label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.omnievent-field input:not([type="checkbox"]),
+.omnievent-field select,
+.omnievent-field textarea {
+	width: 100%;
+	max-width: none;
+}
+
+.omnievent-field .description {
+	display: block;
+	margin: 4px 0;
+	font-size: 12px;
+}
+
+.omnievent-checks label {
+	display: inline-block;
+	margin: 0 16px 6px 0;
+}
+
+.omnievent-group > legend {
+	padding: 6px 0;
+	font-weight: 600;
+}
+
+.omnievent-rows > details {
+	margin-bottom: 8px;
+	padding: 0 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	background: #fff;
+}
+
+.omnievent-rows .omnievent-rows > details {
+	background: #f6f7f7;
+}
+
+.omnievent-rows .omnievent-more > summary {
+	color: #2271b1;
+	font-weight: 400;
+}
+
+.omnievent-rows summary {
+	padding: 10px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.omnievent-row-actions {
+	display: flex;
+	gap: 16px;
+}

@@ -1,0 +1,519 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json",
+  "title": "OmniEvent common definitions",
+  "description": "Shared value types. Not a document type by itself.",
+  "definitions": {
+    "schemaVersion": {
+      "description": "Version of the OmniEvent format, as major.minor. Consumers accept any 2.x and ignore properties they do not know.",
+      "type": "string",
+      "pattern": "^2\\.\\d+$"
+    },
+    "id": {
+      "description": "Stable absolute URI that identifies the entity. It never changes once published, even when the name or page address does.",
+      "type": "string",
+      "format": "uri"
+    },
+    "url": {
+      "description": "Absolute http or https address.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "date": {
+      "description": "Calendar date, YYYY-MM-DD, in the time zone of the event.",
+      "type": "string",
+      "format": "date"
+    },
+    "instant": {
+      "description": "RFC 3339 date and time. The offset (Z or +03:00) is required.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
+    },
+    "duration": {
+      "description": "ISO 8601 duration, such as PT6H30M.",
+      "type": "string",
+      "pattern": "^P(?!$)(\\d+W|(\\d+Y)?(\\d+M)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?)$"
+    },
+    "timeZone": {
+      "description": "IANA time zone name, such as Europe/Bucharest.",
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_+\\-]*(/[A-Za-z0-9_+\\-]+)*$"
+    },
+    "language": {
+      "description": "BCP 47 language tag, such as ro or en-GB.",
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+    },
+    "country": {
+      "description": "ISO 3166-1 alpha-2 country code.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "money": {
+      "type": "object",
+      "required": [
+        "value",
+        "currency"
+      ],
+      "properties": {
+        "value": {
+          "description": "Exact decimal amount as a string, never a float.",
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?$"
+        },
+        "currency": {
+          "description": "ISO 4217 code.",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    },
+    "length": {
+      "description": "Distance or elevation in the unit the organizer uses.",
+      "type": "object",
+      "required": [
+        "value",
+        "unitCode"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unitCode": {
+          "description": "UN/CEFACT code: KMT kilometre, MTR metre, SMI statute mile, YRD yard, FOT foot.",
+          "type": "string",
+          "enum": [
+            "KMT",
+            "MTR",
+            "SMI",
+            "YRD",
+            "FOT"
+          ]
+        }
+      }
+    },
+    "reference": {
+      "description": "Points to another entity by its id.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+        }
+      }
+    },
+    "sourceReference": {
+      "description": "Points to an entity of another document. Prefer ref; use the source identifier when the id is not known.",
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+        },
+        "externalIdentifiers": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "ref"
+          ]
+        },
+        {
+          "required": [
+            "externalIdentifiers"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "externalIdentifiers": {
+      "description": "Identifiers of the same entity on other platforms.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "system",
+          "value"
+        ],
+        "properties": {
+          "system": {
+            "description": "URI of the platform or account that issued the value.",
+            "type": "string",
+            "format": "uri"
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "extensions": {
+      "description": "Data outside the standard, keyed by a URI that the publisher controls. Consumers keep or ignore it, and never fail on it.",
+      "type": "object",
+      "propertyNames": {
+        "format": "uri"
+      }
+    },
+    "translations": {
+      "description": "Translated text, keyed by BCP 47 tag. Each value repeats the property names of the entity, such as name and description.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "streetAddress": {
+          "type": "string"
+        },
+        "addressLocality": {
+          "description": "City or town.",
+          "type": "string"
+        },
+        "addressRegion": {
+          "description": "County, state or region.",
+          "type": "string"
+        },
+        "postalCode": {
+          "type": "string"
+        },
+        "addressCountry": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/country"
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+        },
+        "address": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/address"
+        },
+        "geo": {
+          "type": "object",
+          "required": [
+            "latitude",
+            "longitude"
+          ],
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          }
+        }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+        },
+        "logo": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "telephone": {
+          "type": "string"
+        },
+        "sameAs": {
+          "description": "Social profiles and other pages of the organization.",
+          "type": "array",
+          "items": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+          }
+        }
+      }
+    },
+    "eventStatus": {
+      "description": "Same tokens as Schema.org EventStatusType, without the address.",
+      "type": "string",
+      "enum": [
+        "EventScheduled",
+        "EventCancelled",
+        "EventPostponed",
+        "EventRescheduled",
+        "EventMovedOnline"
+      ]
+    },
+    "availability": {
+      "description": "Same tokens as Schema.org ItemAvailability, without the address.",
+      "type": "string",
+      "enum": [
+        "InStock",
+        "LimitedAvailability",
+        "PreOrder",
+        "SoldOut",
+        "Discontinued"
+      ]
+    },
+    "participation": {
+      "description": "Whether people enter alone, as a team that runs together, or as a relay that shares the distance.",
+      "type": "string",
+      "enum": [
+        "solo",
+        "team",
+        "relay"
+      ]
+    },
+    "timeWindow": {
+      "type": "object",
+      "properties": {
+        "opensAt": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+        },
+        "closesAt": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+        }
+      }
+    },
+    "division": {
+      "description": "Competition division set by the organizer. It is a rule of the race and says nothing about how a person identifies.",
+      "type": "string",
+      "enum": [
+        "open",
+        "women",
+        "men",
+        "mixed",
+        "nonBinary"
+      ]
+    },
+    "ageRule": {
+      "type": "object",
+      "properties": {
+        "minAge": {
+          "description": "Inclusive.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxAge": {
+          "description": "Inclusive.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "ageCalculationDate": {
+          "description": "Date on which the age is measured. Without it, the start date of the event.",
+          "allOf": [
+            {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/date"
+            }
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "minAge"
+          ]
+        },
+        {
+          "required": [
+            "maxAge"
+          ]
+        }
+      ]
+    },
+    "eligibility": {
+      "type": "object",
+      "properties": {
+        "ageRules": {
+          "description": "A person is eligible when any one rule matches.",
+          "type": "array",
+          "items": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/ageRule"
+          }
+        },
+        "divisions": {
+          "type": "array",
+          "items": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/division"
+          }
+        },
+        "prerequisites": {
+          "description": "Conditions in plain text, such as a prior ultra finish.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "required"
+            ],
+            "properties": {
+              "type": {
+                "description": "Such as medicalCertificate, federationLicence, qualifyingTime or insurance.",
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "description": {
+                "type": "string"
+              },
+              "url": {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+              }
+            }
+          }
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "required": [
+        "price"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+        },
+        "name": {
+          "description": "Such as Early bird.",
+          "type": "string",
+          "minLength": 1
+        },
+        "price": {
+          "description": "Full amount a buyer pays, including every price component marked as included. Free entry is 0.00.",
+          "allOf": [
+            {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/money"
+            }
+          ]
+        },
+        "priceBasis": {
+          "description": "What one price covers. For products it is one item.",
+          "type": "string",
+          "enum": [
+            "participant",
+            "team",
+            "item"
+          ],
+          "default": "participant"
+        },
+        "priceComponents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "amount",
+              "included"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "base",
+                  "tax",
+                  "processingFee",
+                  "donation",
+                  "deposit",
+                  "other"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/money"
+              },
+              "included": {
+                "description": "True when the amount is already in price, false when it is added at checkout.",
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "validFrom": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+        },
+        "validThrough": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+        },
+        "availability": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/availability"
+        },
+        "quantity": {
+          "description": "Places or items on sale at this price, when the tier is limited by number.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligibility": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/eligibility"
+        },
+        "url": {
+          "description": "Where to buy this offer.",
+          "allOf": [
+            {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+            }
+          ]
+        },
+        "externalIdentifiers": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+        },
+        "extensions": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+        },
+        "translations": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+        }
+      }
+    }
+  }
+}
