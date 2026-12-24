@@ -3,7 +3,7 @@
  * Plugin Name:       OmniEvent
  * Plugin URI:        https://github.com/sportic/omnievent-wp-plugin
  * Description:       Publishes your sports events, with races, distances and fees, in one file that calendars and registration platforms can read and check for updates.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Sportic
@@ -18,7 +18,7 @@ namespace Sportic\OmniEvent\WordPress;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION     = '1.0.0';
+const VERSION     = '1.1.0';
 const PLUGIN_FILE = __FILE__;
 
 require_once __DIR__ . '/includes/class-fields.php';

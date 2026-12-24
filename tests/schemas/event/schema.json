@@ -65,6 +65,11 @@
         }
       ]
     },
+    "dateConfirmed": {
+      "description": "False when startDate is only expected, such as the usual weekend of the next edition.",
+      "type": "boolean",
+      "default": true
+    },
     "timeZone": {
       "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/timeZone"
     },
@@ -83,6 +88,30 @@
       "description": "Main sport of the event.",
       "type": "string"
     },
+    "sportType": {
+      "description": "Main sport of the event.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/sportType"
+        }
+      ]
+    },
+    "tags": {
+      "description": "Short words that describe the event, such as charity, festive, night or eco-friendly.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "editionNumber": {
+      "description": "Such as 34 for the 34th edition.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "participantRange": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/participantRange"
+    },
     "series": {
       "description": "The recurring event that this edition belongs to.",
       "type": "object",
@@ -100,6 +129,40 @@
         "url": {
           "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
         }
+      }
+    },
+    "circuits": {
+      "description": "Circuits, cups and leagues with other events. The yearly editions of this event belong in series.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+          },
+          "name": {
+            "description": "Such as SuperHalfs or Golden Trail World Series.",
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+          },
+          "season": {
+            "description": "Such as 2027 or 2026-2027.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "charities": {
+      "description": "Causes that the event raises money for.",
+      "type": "array",
+      "items": {
+        "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/organization"
       }
     },
     "location": {
@@ -147,6 +210,11 @@
             "type": "string",
             "minLength": 1
           },
+          "type": {
+            "description": "Kind of item. Known values: bibPickup, expo, briefing, awards, meal, transfer, entertainment. Readers accept values that are not listed.",
+            "type": "string",
+            "minLength": 1
+          },
           "startTime": {
             "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
           },
@@ -159,14 +227,151 @@
           "description": {
             "type": "string"
           },
+          "appliesTo": {
+            "description": "Races or registration options it applies to. Without it, the whole event.",
+            "type": "array",
+            "items": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/reference"
+            }
+          },
           "translations": {
             "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
           }
         }
       }
     },
+    "services": {
+      "description": "What participants get without paying extra.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "description": "What is provided. Known values: finisherMedal, finisherShirt, eventShirt, goodieBag, certificate, chipTiming, photos, massage, drinkStations, foodStations, medicalAssistance, toilets, showers, changingRooms, bagDrop, shuttle, parking, expo, meal, accidentInsurance, childcare. Readers accept values that are not listed.",
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "description": "Text to show in place of the type.",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "appliesTo": {
+            "description": "Races or registration options it applies to. Without it, the whole event.",
+            "type": "array",
+            "items": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/reference"
+            }
+          },
+          "translations": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+          }
+        }
+      }
+    },
+    "policies": {
+      "description": "What happens with an entry that cannot be used. Repeat a type when the terms change over time.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "allowed"
+        ],
+        "properties": {
+          "type": {
+            "description": "What a participant may ask for. Known values: refund, transfer, deferral, raceChange. Readers accept values that are not listed.",
+            "type": "string",
+            "minLength": 1
+          },
+          "allowed": {
+            "type": "boolean"
+          },
+          "deadline": {
+            "description": "Last moment to ask.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+              }
+            ]
+          },
+          "refundPercentage": {
+            "description": "Share of the entry fee that is paid back.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "fee": {
+            "description": "Charged for the change.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/money"
+              }
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+          },
+          "appliesTo": {
+            "description": "Races or registration options it applies to. Without it, the whole event.",
+            "type": "array",
+            "items": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/reference"
+            }
+          },
+          "translations": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+          }
+        }
+      }
+    },
+    "travel": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "description": "Way to get there. Known values: train, bus, plane, car, bicycle, boat, shuttle, parking. Readers accept values that are not listed.",
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+          },
+          "translations": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "description"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ]
+      }
+    },
     "products": {
-      "description": "Extras sold with an entry, such as a T-shirt.",
+      "description": "Extras sold with an entry, such as a T-shirt or cancellation insurance.",
       "type": "array",
       "items": {
         "type": "object",
@@ -179,6 +384,11 @@
             "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
           },
           "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "description": "Kind of product. Known values: merchandise, insurance, deferral, meal, transport, accommodation, photos, donation. Readers accept values that are not listed.",
             "type": "string",
             "minLength": 1
           },

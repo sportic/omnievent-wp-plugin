@@ -1,50 +1,404 @@
 {
-  "startDate": "2027-05-15", "endDate": "2027-05-16", "timeZone": "Europe/Bucharest",
-  "eventStatus": "EventRescheduled", "previousStartDate": "2027-04-10",
-  "eventAttendanceMode": "OfflineEventAttendanceMode", "sport": "Running", "series": "Maratonul Orașului",
-  "url": "https://race.example/maratonul-orașului/?a=1&b=%20x", "registrationUrl": "https://race.example/register",
-  "opensAt": "2026-11-01T10:00", "closesAt": "2027-05-10T23:59", "language": "ro",
+  "startDate": "2027-05-15",
+  "endDate": "2027-05-16",
+  "timeZone": "Europe/Bucharest",
+  "eventStatus": "EventRescheduled",
+  "previousStartDate": "2027-04-10",
+  "eventAttendanceMode": "OfflineEventAttendanceMode",
+  "sport": "Running",
+  "series": "Maratonul Orașului",
+  "url": "https://race.example/maratonul-orașului/?a=1&b=%20x",
+  "registrationUrl": "https://race.example/register",
+  "opensAt": "2026-11-01T10:00",
+  "closesAt": "2027-05-10T23:59",
+  "language": "ro",
   "description": "Prima zi: copii.\nA doua zi: \"maraton\" \\ ștafetă.",
   "images": "https://race.example/a.jpg\nhttps://race.example/b.jpg",
-  "translations": [{ "language": "en", "name": "City Marathon", "description": "A weekend of running." }],
-  "placeName": "Piața Constituției", "addressLocality": "București", "addressCountry": "ro",
-  "latitude": "44.4275", "longitude": "26,0875",
-  "organizerName": "City Marathon Association", "organizerUrl": "https://race.example/", "organizerEmail": "contact@race.example", "organizerTelephone": "+40 21 000 0000",
+  "translations": [
+    {
+      "language": "en",
+      "name": "City Marathon",
+      "description": "A weekend of running."
+    }
+  ],
+  "placeName": "Piața Constituției",
+  "addressLocality": "București",
+  "addressCountry": "ro",
+  "latitude": "44.4275",
+  "longitude": "26,0875",
+  "organizerName": "City Marathon Association",
+  "organizerUrl": "https://race.example/",
+  "organizerEmail": "contact@race.example",
+  "organizerTelephone": "+40 21 000 0000",
   "currency": "eur",
   "races": [
     {
-      "key": "half", "name": "Half marathon", "distance": "21,0975", "unit": "KMT", "startTime": "2027-05-16T08:00",
-      "timeLimit": "3:00", "sport": "Running", "discipline": "Road running", "participation": "solo", "capacity": "5000",
-      "minAge": "18", "ageDate": "2027-05-16", "divisions": ["women", "men"], "prerequisites": "Finished a 10K",
-      "requirements": [{ "type": "medicalCertificate", "description": "Not older than six months" }, { "type": "insurance", "optional": true }],
-      "categories": [{ "name": "Women 35-39", "division": "women", "minAge": "35", "maxAge": "39" }],
-      "waves": [{ "name": "A", "startTime": "2027-05-16T08:00", "capacity": "1000" }],
-      "topology": "loop", "laps": "2", "surfaces": ["road"], "elevationGain": "85", "elevationUnit": "MTR",
-      "routeUrl": "https://race.example/half.gpx", "certifications": [{ "body": "AIMS", "value": "RO-1" }],
-      "cutoffs": [{ "checkpoint": "Km 10", "timeLimit": "1:30", "distance": "10", "unit": "KMT" }],
-      "translations": [{ "language": "ro", "name": "Semimaraton" }],
+      "key": "half",
+      "name": "Half marathon",
+      "distance": "21,0975",
+      "unit": "KMT",
+      "startTime": "2027-05-16T08:00",
+      "timeLimit": "3:00",
+      "sport": "Running",
+      "discipline": "Road running",
+      "participation": "solo",
+      "capacity": "5000",
+      "minAge": "18",
+      "ageDate": "2027-05-16",
+      "divisions": [
+        "women",
+        "men"
+      ],
+      "prerequisites": "Finished a 10K",
+      "requirements": [
+        {
+          "type": "medicalCertificate",
+          "description": "Not older than six months",
+          "url": "https://race.example/medical"
+        },
+        {
+          "type": "insurance",
+          "optional": true
+        }
+      ],
+      "categories": [
+        {
+          "name": "Women 35-39",
+          "division": "women",
+          "minAge": "35",
+          "maxAge": "39"
+        }
+      ],
+      "waves": [
+        {
+          "name": "A",
+          "startTime": "2027-05-16T08:00",
+          "capacity": "1000"
+        }
+      ],
+      "topology": "loop",
+      "laps": "2",
+      "surfaces": [
+        "road"
+      ],
+      "elevationGain": "85",
+      "elevationUnit": "MTR",
+      "routeUrl": "https://race.example/half.gpx",
+      "certifications": [
+        {
+          "body": "AIMS",
+          "value": "RO-1"
+        }
+      ],
+      "cutoffs": [
+        {
+          "checkpoint": "Km 10",
+          "timeLimit": "1:30",
+          "distance": "10",
+          "unit": "KMT"
+        }
+      ],
+      "translations": [
+        {
+          "language": "ro",
+          "name": "Semimaraton",
+          "description": "x"
+        }
+      ],
       "options": [
         {
-          "key": "solo", "name": "Individual", "participation": "solo", "availability": "InStock", "includes": "Medal\nTiming chip",
-          "url": "https://race.example/register?race=half", "capacity": "4000",
+          "key": "solo",
+          "name": "Individual",
+          "participation": "solo",
+          "availability": "InStock",
+          "includes": "Medal\nTiming chip",
+          "url": "https://race.example/register?race=half",
+          "capacity": "4000",
           "offers": [
-            { "key": "early", "name": "Early bird", "price": "35", "validFrom": "2026-11-01T10:00", "validThrough": "2027-01-31T23:59", "priceBasis": "participant", "quantity": "500" },
-            { "key": "full", "price": "45,5", "validFrom": "2027-02-01T00:00", "priceBasis": "participant",
-              "components": [{ "type": "processingFee", "amount": "3.00" }, { "type": "tax", "name": "VAT", "amount": "2", "extra": true }] }
+            {
+              "key": "early",
+              "name": "Early bird",
+              "price": "35",
+              "validFrom": "2026-11-01T10:00",
+              "validThrough": "2027-01-31T23:59",
+              "priceBasis": "participant",
+              "quantity": "500"
+            },
+            {
+              "key": "full",
+              "price": "45,5",
+              "validFrom": "2027-02-01T00:00",
+              "priceBasis": "participant",
+              "components": [
+                {
+                  "type": "processingFee",
+                  "amount": "3.00"
+                },
+                {
+                  "type": "tax",
+                  "name": "VAT",
+                  "amount": "2",
+                  "extra": true
+                }
+              ],
+              "salesChannel": "onSite",
+              "availability": "InStock"
+            }
+          ],
+          "entryMethod": "lottery",
+          "competitive": "yes",
+          "opensAt": "2026-11-01T10:00",
+          "closesAt": "2027-05-10T23:59",
+          "translations": [
+            {
+              "language": "ro",
+              "name": "Individual",
+              "description": "x"
+            }
+          ]
+        }
+      ],
+      "sportType": "running",
+      "competitive": "yes",
+      "startPlace": "Piața Constituției",
+      "finishPlace": "Arcul de Triumf",
+      "participantsMin": "2000",
+      "participantsMax": "3000",
+      "participantsYear": "2026",
+      "endTime": "2027-05-16T12:00",
+      "eventStatus": "EventScheduled",
+      "url": "https://race.example/half",
+      "description": "Pe șosea",
+      "maxAge": "99",
+      "aidStations": [
+        {
+          "name": "Km 5",
+          "distance": "5",
+          "unit": "KMT",
+          "provides": [
+            "water",
+            "food"
+          ]
+        }
+      ],
+      "aidStationCount": "4",
+      "pacers": [
+        {
+          "targetTime": "1:45",
+          "description": "Balon roșu"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "Phone",
+          "rule": "recommended",
+          "description": "Încărcat"
+        }
+      ],
+      "accessibility": [
+        "wheelchair"
+      ],
+      "dogsAllowed": "no",
+      "qualifiesFor": [
+        {
+          "name": "ITRA",
+          "category": "20K",
+          "points": "1,5",
+          "url": "https://itra.example/"
+        }
+      ],
+      "profile": "flat",
+      "environments": [
+        "urban",
+        "park"
+      ],
+      "elevationLoss": "80",
+      "mapUrl": "https://race.example/map"
+    },
+    {
+      "key": "relay",
+      "name": "Relay",
+      "distance": "42.195",
+      "unit": "KMT",
+      "participation": "relay",
+      "segments": [
+        {
+          "discipline": "running",
+          "name": "1",
+          "distance": "21.1",
+          "unit": "KMT"
+        },
+        {
+          "discipline": "swimming",
+          "distance": "500",
+          "unit": "MTR",
+          "waterType": "lake"
+        }
+      ],
+      "options": [
+        {
+          "key": "corp",
+          "name": "Corporate",
+          "teamType": "corporate",
+          "teamMin": "2",
+          "teamMax": "4",
+          "offers": [
+            {
+              "key": "one",
+              "price": "0",
+              "priceBasis": "team"
+            }
           ]
         }
       ]
     },
     {
-      "key": "relay", "name": "Relay", "distance": "42.195", "unit": "KMT", "participation": "relay",
-      "segments": [{ "discipline": "running", "name": "1", "distance": "21.1", "unit": "KMT" }],
-      "options": [{ "key": "corp", "name": "Corporate", "teamType": "corporate", "teamMin": "2", "teamMax": "4", "offers": [{ "key": "one", "price": "0", "priceBasis": "team" }] }]
-    },
-    { "key": "day", "name": "24 hours", "duration": "24:00", "windowStart": "2027-05-01", "windowEnd": "2027-05-16" }
+      "key": "day",
+      "name": "24 hours",
+      "duration": "24:00",
+      "windowStart": "2027-05-01",
+      "windowEnd": "2027-05-16"
+    }
   ],
-  "schedule": [{ "name": "Bib pickup", "startTime": "2027-05-15T10:00", "endTime": "2027-05-15T20:00", "place": "Mall" }],
-  "products": [{ "key": "shirt", "name": "T-shirt", "price": "18", "races": ["half"], "variants": [{ "key": "s", "name": "S", "availability": "SoldOut" }] }],
-  "questions": [{ "key": "size", "text": "Size?", "type": "singleChoice", "required": true, "choices": [{ "key": "m", "label": "M" }] }],
-  "waivers": [{ "key": "liab", "name": "Liability", "text": "I run at my own risk.", "version": "1" }],
-  "links": [{ "rel": "rules", "url": "https://race.example/rules", "title": "Rules" }]
+  "schedule": [
+    {
+      "name": "Bib pickup",
+      "startTime": "2027-05-15T10:00",
+      "endTime": "2027-05-15T20:00",
+      "place": "Mall",
+      "type": "bibPickup",
+      "races": [
+        "half"
+      ],
+      "description": "Cu act de identitate"
+    }
+  ],
+  "products": [
+    {
+      "key": "shirt",
+      "name": "T-shirt",
+      "price": "18",
+      "races": [
+        "half"
+      ],
+      "variants": [
+        {
+          "key": "s",
+          "name": "S",
+          "availability": "SoldOut"
+        }
+      ],
+      "type": "merchandise",
+      "description": "Bumbac"
+    }
+  ],
+  "questions": [
+    {
+      "key": "size",
+      "text": "Size?",
+      "type": "singleChoice",
+      "required": true,
+      "choices": [
+        {
+          "key": "m",
+          "label": "M"
+        }
+      ],
+      "races": [
+        "half"
+      ]
+    }
+  ],
+  "waivers": [
+    {
+      "key": "liab",
+      "name": "Liability",
+      "text": "I run at my own risk.",
+      "version": "1",
+      "url": "https://race.example/waiver",
+      "optional": true,
+      "races": [
+        "half",
+        "relay"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "rules",
+      "url": "https://race.example/rules",
+      "title": "Rules"
+    }
+  ],
+  "dateExpected": true,
+  "sportType": "running",
+  "tags": "caritabil\noraș",
+  "editionNumber": "12",
+  "participantsMin": "5000",
+  "participantsMax": "9999",
+  "participantsYear": "2026",
+  "circuits": [
+    {
+      "name": "Road Cup",
+      "season": "2027",
+      "url": "https://race.example/cup"
+    }
+  ],
+  "charities": [
+    {
+      "name": "Hospice",
+      "url": "https://hospice.example/"
+    }
+  ],
+  "travel": [
+    {
+      "mode": "train",
+      "description": "Metrou, stația Izvor.",
+      "url": "https://race.example/travel"
+    }
+  ],
+  "services": [
+    "finisherMedal",
+    "toilets",
+    "bagDrop"
+  ],
+  "serviceDetails": [
+    {
+      "type": "finisherShirt",
+      "name": "Tricou",
+      "description": "Bumbac",
+      "races": [
+        "half"
+      ]
+    },
+    {
+      "type": "bagDrop",
+      "description": "Până la ora 14"
+    }
+  ],
+  "policies": [
+    {
+      "type": "refund",
+      "allowed": "yes",
+      "deadline": "2027-03-01T00:00",
+      "refundPercentage": "50",
+      "description": "Pe email",
+      "url": "https://race.example/refund"
+    },
+    {
+      "type": "transfer",
+      "allowed": "yes",
+      "fee": "5",
+      "races": [
+        "half"
+      ]
+    },
+    {
+      "type": "deferral",
+      "allowed": "no"
+    }
+  ],
+  "streetAddress": "Str. Izvor 1",
+  "addressRegion": "Ilfov",
+  "postalCode": "050563"
 }

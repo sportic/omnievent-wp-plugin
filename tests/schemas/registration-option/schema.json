@@ -31,6 +31,22 @@
         }
       ]
     },
+    "entryMethod": {
+      "description": "How places are given out.",
+      "type": "string",
+      "enum": [
+        "open",
+        "lottery",
+        "qualification",
+        "charity",
+        "invitation"
+      ],
+      "default": "open"
+    },
+    "competitive": {
+      "description": "When the same race can be entered with or without ranking.",
+      "type": "boolean"
+    },
     "participation": {
       "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/participation"
     },
@@ -68,7 +84,7 @@
       "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/eligibility"
     },
     "includes": {
-      "description": "What the entry covers, such as medal or timing chip.",
+      "description": "What the entry covers, in plain text. Use services of the event for the usual items, so that readers can filter on them.",
       "type": "array",
       "items": {
         "type": "string",

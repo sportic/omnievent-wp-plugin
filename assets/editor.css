@@ -62,7 +62,8 @@
 	background: #f6f7f7;
 }
 
-.omnievent-rows .omnievent-more > summary {
+#omnievent-editor .omnievent-more > summary {
+	cursor: pointer;
 	color: #2271b1;
 	font-weight: 400;
 }
