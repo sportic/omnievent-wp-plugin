@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/registration-option/schema.json",
+  "title": "OmniEvent registration option",
+  "description": "A way to enter a race, such as individual, corporate or relay, with the prices for it.",
+  "type": "object",
+  "required": [
+    "id",
+    "race",
+    "name"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+    },
+    "race": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/reference"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "url": {
+      "description": "Page where this entry can be bought.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+        }
+      ]
+    },
+    "participation": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/participation"
+    },
+    "teamType": {
+      "description": "Such as corporate, charity or club.",
+      "type": "string"
+    },
+    "teamSize": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "description": "Smallest team.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "max": {
+          "description": "Largest team.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "registrationWindow": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/timeWindow"
+    },
+    "capacity": {
+      "description": "Places for this option.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "availability": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/availability"
+    },
+    "eligibility": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/eligibility"
+    },
+    "includes": {
+      "description": "What the entry covers, such as medal or timing chip.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "offers": {
+      "description": "Price tiers. The one that applies is the valid, available offer with the lowest price.",
+      "type": "array",
+      "items": {
+        "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/offer"
+      }
+    },
+    "externalIdentifiers": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+    },
+    "extensions": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+    },
+    "translations": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+    }
+  }
+}

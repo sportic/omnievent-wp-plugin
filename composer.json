@@ -1,0 +1,22 @@
+{
+    "name": "sportic/omnievent-wp-plugin",
+    "description": "WordPress plugin that publishes sports events in the OmniEvent format",
+    "type": "wordpress-plugin",
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "johnpbloch/wordpress-core": "^7.2",
+        "phpunit/phpunit": "^9.6",
+        "swaggest/json-schema": "^0.12.43",
+        "wp-phpunit/wp-phpunit": "^7.2",
+        "yoast/phpunit-polyfills": "^2.0 || ^3.0 || ^4.0"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "allow-plugins": false
+    }
+}

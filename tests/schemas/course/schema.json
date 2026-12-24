@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/course/schema.json",
+  "title": "OmniEvent course",
+  "description": "Route of a race.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "topology": {
+      "type": "string",
+      "enum": [
+        "loop",
+        "multi-lap",
+        "out-and-back",
+        "point-to-point"
+      ]
+    },
+    "laps": {
+      "description": "Number of laps.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "road",
+          "trail",
+          "gravel",
+          "track",
+          "sand",
+          "snow",
+          "water",
+          "mixed"
+        ]
+      }
+    },
+    "elevationGain": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/length"
+    },
+    "elevationLoss": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/length"
+    },
+    "route": {
+      "description": "Downloadable track.",
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+        },
+        "mediaType": {
+          "description": "Such as application/gpx+xml.",
+          "type": "string"
+        }
+      }
+    },
+    "mapUrl": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "description": "Such as World Athletics, AIMS or ITRA.",
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "description": "Certificate number, label or points.",
+            "type": "string"
+          },
+          "url": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+          }
+        }
+      }
+    },
+    "externalIdentifiers": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+    },
+    "extensions": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+    },
+    "translations": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+    }
+  }
+}
