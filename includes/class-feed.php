@@ -195,7 +195,7 @@ class Feed {
 
 		$url  = self::url();
 		$feed = array(
-			'schemaVersion' => '2.0',
+			'schemaVersion' => '2.1',
 			'url'           => $url,
 			'dateModified'  => '',
 			'generator'     => 'OmniEvent for WordPress',

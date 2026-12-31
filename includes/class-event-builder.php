@@ -152,19 +152,29 @@ class Event_Builder {
 				'translations'        => $this->translations( $data ),
 				'startDate'           => $start,
 				'endDate'             => $end,
+				'dateConfirmed'       => $this->value( $data, 'dateExpected', false ) ? false : null,
 				'previousStartDate'   => $this->date( $data, 'previousStartDate', __( 'Original first day', 'omnievent' ) ),
 				'timeZone'            => $zone_name,
 				'eventStatus'         => null === $status ? 'EventScheduled' : $status,
 				'eventAttendanceMode' => $this->text( $data, 'eventAttendanceMode' ),
+				'sportType'           => $this->text( $data, 'sportType' ),
 				'sport'               => $this->text( $data, 'sport' ),
+				'tags'                => $this->lines( $data, 'tags' ),
+				'editionNumber'       => $this->integer( $data, 'editionNumber', __( 'Edition number', 'omnievent' ), 1 ),
+				'participantRange'    => $this->participants( $data ),
 				'series'              => null === $series ? null : array( 'name' => $series ),
+				'circuits'            => $this->each( $data, 'circuits', 'circuit', __( 'Circuit', 'omnievent' ) ),
 				'location'            => $this->location( $data ),
 				'organizer'           => $this->organizer( $data ),
+				'charities'           => $this->each( $data, 'charities', 'charity', __( 'Charity', 'omnievent' ) ),
 				'images'              => $this->images( $data ),
 				'registrationUrl'     => $this->url( $data, 'registrationUrl', __( 'Registration page', 'omnievent' ) ),
 				'registrationWindow'  => $this->window( $data ),
 				'races'               => $races,
 				'registrationOptions' => $options,
+				'services'            => $this->services( $data ),
+				'policies'            => $this->each( $data, 'policies', 'policy', __( 'Refunds, transfers and other changes', 'omnievent' ), 'type' ),
+				'travel'              => $this->each( $data, 'travel', 'travel_mode', __( 'How to get there', 'omnievent' ), 'mode' ),
 				'schedule'            => $this->each( $data, 'schedule', 'schedule_item', __( 'Program', 'omnievent' ) ),
 				'products'            => $this->each( $data, 'products', 'product', __( 'Product', 'omnievent' ) ),
 				'questions'           => $this->each( $data, 'questions', 'question', __( 'Question', 'omnievent' ), 'text' ),
@@ -210,6 +220,7 @@ class Event_Builder {
 				'translations'        => $this->translations( $row ),
 				'url'                 => $this->url( $row, 'url', __( 'Race page', 'omnievent' ) ),
 				'eventStatus'         => $this->text( $row, 'eventStatus' ),
+				'sportType'           => $this->text( $row, 'sportType' ),
 				'sport'               => $this->text( $row, 'sport' ),
 				'discipline'          => $this->text( $row, 'discipline' ),
 				'distance'            => $this->length( $row, 'distance', 'unit', __( 'Total distance', 'omnievent' ) ),
@@ -217,13 +228,24 @@ class Event_Builder {
 				'startTime'           => $this->instant( $row, 'startTime', __( 'Start', 'omnievent' ) ),
 				'endTime'             => $this->instant( $row, 'endTime', __( 'End', 'omnievent' ) ),
 				'participationWindow' => $days,
+				'competitive'         => $this->yes_no( $row, 'competitive' ),
+				'location'            => array( 'name' => $this->text( $row, 'startPlace' ) ),
+				'finishLocation'      => array( 'name' => $this->text( $row, 'finishPlace' ) ),
 				'participation'       => $this->text( $row, 'participation' ),
+				'participantRange'    => $this->participants( $row ),
 				'capacity'            => $this->integer( $row, 'capacity', __( 'Places', 'omnievent' ) ),
 				'timeLimit'           => $this->duration( $row, 'timeLimit', __( 'Time limit', 'omnievent' ) ),
 				'waves'               => $this->each( $row, 'waves', 'wave', __( 'Wave', 'omnievent' ) ),
 				'segments'            => $this->each( $row, 'segments', 'segment', __( 'Leg', 'omnievent' ), 'discipline' ),
 				'course'              => $this->course( $row ),
 				'cutoffs'             => $this->each( $row, 'cutoffs', 'cutoff', __( 'Cutoff', 'omnievent' ), 'checkpoint' ),
+				'aidStations'         => $this->each( $row, 'aidStations', 'aid_station', __( 'Aid station', 'omnievent' ) ),
+				'aidStationCount'     => $this->integer( $row, 'aidStationCount', __( 'Number of aid stations', 'omnievent' ) ),
+				'pacers'              => $this->each( $row, 'pacers', 'pacer', __( 'Pacer', 'omnievent' ), 'targetTime' ),
+				'equipment'           => $this->each( $row, 'equipment', 'equipment', __( 'Equipment', 'omnievent' ) ),
+				'accessibility'       => $this->value( $row, 'accessibility', array() ),
+				'dogsAllowed'         => $this->yes_no( $row, 'dogsAllowed' ),
+				'qualifiesFor'        => $this->each( $row, 'qualifiesFor', 'qualification', __( 'A result counts for', 'omnievent' ) ),
 				'eligibility'         => array(
 					'ageRules'      => $age_rule ? array( $age_rule ) : array(),
 					'divisions'     => $this->value( $row, 'divisions', array() ),
@@ -249,6 +271,8 @@ class Event_Builder {
 			'topology'       => $this->text( $row, 'topology' ),
 			'laps'           => $this->integer( $row, 'laps', __( 'Laps', 'omnievent' ), 1 ),
 			'surfaces'       => $this->value( $row, 'surfaces', array() ),
+			'profile'        => $this->text( $row, 'profile' ),
+			'environments'   => $this->value( $row, 'environments', array() ),
 			'elevationGain'  => $this->length( $row, 'elevationGain', 'elevationUnit', __( 'Total climb', 'omnievent' ) ),
 			'elevationLoss'  => $this->length( $row, 'elevationLoss', 'elevationUnit', __( 'Total descent', 'omnievent' ) ),
 			'route'          => null === $route ? null : array(
@@ -302,6 +326,8 @@ class Event_Builder {
 					'registrationWindow' => $this->window( $option ),
 					'capacity'           => $this->integer( $option, 'capacity', __( 'Places', 'omnievent' ) ),
 					'availability'       => $this->text( $option, 'availability' ),
+					'entryMethod'        => $this->text( $option, 'entryMethod' ),
+					'competitive'        => $this->yes_no( $option, 'competitive' ),
 					'includes'           => $this->lines( $option, 'includes' ),
 					'offers'             => $this->offers( $option, $id ),
 				)
@@ -349,6 +375,7 @@ class Event_Builder {
 					'validFrom'       => $from,
 					'validThrough'    => $through,
 					'availability'    => $this->text( $offer, 'availability' ),
+					'salesChannel'    => $this->text( $offer, 'salesChannel' ),
 					'quantity'        => $this->integer( $offer, 'quantity', __( 'Places at this price', 'omnievent' ) ),
 				)
 			);
@@ -436,6 +463,7 @@ class Event_Builder {
 			'name'       => $this->text( $row, 'name' ),
 			'discipline' => $discipline,
 			'distance'   => $this->length( $row, 'distance', 'unit', __( 'Distance', 'omnievent' ) ),
+			'waterType'  => $this->text( $row, 'waterType' ),
 		);
 	}
 
@@ -477,16 +505,251 @@ class Event_Builder {
 	}
 
 	/**
+	 * Builds what participants get at no extra cost.
+	 *
+	 * @param array $data Values of the event.
+	 * @return array[]
+	 */
+	private function services( array $data ) {
+		$detailed = $this->each( $data, 'serviceDetails', 'service', __( 'Included', 'omnievent' ) );
+		$for_all  = array();
+		foreach ( $detailed as $service ) {
+			if ( ! isset( $service['appliesTo'] ) ) {
+				$for_all[] = $service['type'];
+			}
+		}
+		// A ticked service that is also described for the whole event would be there twice.
+		$services = array();
+		foreach ( array_diff( $this->value( $data, 'services', array() ), $for_all ) as $type ) {
+			$services[] = array( 'type' => $type );
+		}
+		return array_merge( $services, $detailed );
+	}
+
+	/**
+	 * Builds an included item with details.
+	 *
+	 * @param array $row Values.
+	 * @return array|null
+	 */
+	private function service( array $row ) {
+		$applies_to = $this->applies_to( $row );
+		$type       = $this->text( $row, 'type' );
+		$name       = $this->text( $row, 'name' );
+		if ( false === $applies_to ) {
+			return null;
+		}
+		if ( 'other' === $type && null === $name ) {
+			$this->problem( __( 'It has no name, so it was left out.', 'omnievent' ) );
+			return null;
+		}
+		return array(
+			'type'        => $type,
+			'name'        => $name,
+			'description' => $this->text( $row, 'description' ),
+			'appliesTo'   => $applies_to,
+		);
+	}
+
+	/**
+	 * Builds a rule about refunds or changes.
+	 *
+	 * @param array $row Values.
+	 * @return array|null
+	 */
+	private function policy( array $row ) {
+		$applies_to = $this->applies_to( $row );
+		if ( false === $applies_to ) {
+			return null;
+		}
+		$label      = __( 'Part paid back, in %', 'omnievent' );
+		$percentage = $this->number( $row, 'refundPercentage', $label );
+		if ( null !== $percentage && ( $percentage < 0 || $percentage > 100 ) ) {
+			$percentage = $this->invalid( $label, (string) $percentage );
+		}
+		return array(
+			'type'             => $this->text( $row, 'type' ),
+			'allowed'          => 'no' !== $this->text( $row, 'allowed' ),
+			'deadline'         => $this->instant( $row, 'deadline', __( 'Last moment to ask', 'omnievent' ) ),
+			'refundPercentage' => $percentage,
+			'fee'              => $this->money( $row, 'fee', __( 'Cost of the change', 'omnievent' ) ),
+			'description'      => $this->text( $row, 'description' ),
+			'url'              => $this->url( $row, 'url', __( 'More information (address)', 'omnievent' ) ),
+			'appliesTo'        => $applies_to,
+		);
+	}
+
+	/**
+	 * Builds a way to get to the event.
+	 *
+	 * @param array $row Values.
+	 * @return array|null
+	 */
+	private function travel_mode( array $row ) {
+		$description = $this->text( $row, 'description' );
+		$url         = $this->url( $row, 'url', __( 'More information (address)', 'omnievent' ) );
+		if ( null === $description && null === $url ) {
+			$this->problem( __( 'It has no address and no text, so it was left out.', 'omnievent' ) );
+			return null;
+		}
+		return array(
+			'mode'        => $this->text( $row, 'mode' ),
+			'description' => $description,
+			'url'         => $url,
+		);
+	}
+
+	/**
+	 * Builds a circuit.
+	 *
+	 * @param array $row Values.
+	 * @return array|null
+	 */
+	private function circuit( array $row ) {
+		$name = $this->required( $row, 'name', __( 'Circuit', 'omnievent' ) );
+		return null === $name ? null : array(
+			'name'   => $name,
+			'url'    => $this->url( $row, 'url', __( 'Address', 'omnievent' ) ),
+			'season' => $this->text( $row, 'season' ),
+		);
+	}
+
+	/**
+	 * Builds a charity.
+	 *
+	 * @param array $row Values.
+	 * @return array|null
+	 */
+	private function charity( array $row ) {
+		$name = $this->required( $row, 'name', __( 'Charity', 'omnievent' ) );
+		return null === $name ? null : array(
+			'name' => $name,
+			'url'  => $this->url( $row, 'url', __( 'Address', 'omnievent' ) ),
+		);
+	}
+
+	/**
+	 * Builds an aid station.
+	 *
+	 * @param array $row Values.
+	 * @return array|null
+	 */
+	private function aid_station( array $row ) {
+		$name     = $this->text( $row, 'name' );
+		$distance = $this->length( $row, 'distance', 'unit', __( 'Distance from the start', 'omnievent' ) );
+		if ( null === $name && null === $distance ) {
+			$this->problem( __( 'It has no name and no distance, so it was left out.', 'omnievent' ) );
+			return null;
+		}
+		return array(
+			'name'     => $name,
+			'distance' => $distance,
+			'provides' => $this->value( $row, 'provides', array() ),
+		);
+	}
+
+	/**
+	 * Builds a pacer.
+	 *
+	 * @param array $row Values.
+	 * @return array|null
+	 */
+	private function pacer( array $row ) {
+		$time = $this->duration( $row, 'targetTime', __( 'Finish time', 'omnievent' ) );
+		if ( null === $time ) {
+			$this->problem( __( 'It has no time, so it was left out.', 'omnievent' ) );
+			return null;
+		}
+		return array(
+			'targetTime'  => $time,
+			'description' => $this->text( $row, 'description' ),
+		);
+	}
+
+	/**
+	 * Builds a piece of equipment.
+	 *
+	 * @param array $row Values.
+	 * @return array|null
+	 */
+	private function equipment( array $row ) {
+		$name = $this->required( $row, 'name', __( 'Equipment', 'omnievent' ) );
+		return null === $name ? null : array(
+			'name'        => $name,
+			'rule'        => $this->text( $row, 'rule' ),
+			'description' => $this->text( $row, 'description' ),
+		);
+	}
+
+	/**
+	 * Builds a race or ranking that a result counts for.
+	 *
+	 * @param array $row Values.
+	 * @return array|null
+	 */
+	private function qualification( array $row ) {
+		$name   = $this->required( $row, 'name', __( 'A result counts for', 'omnievent' ) );
+		$label  = __( 'Points', 'omnievent' );
+		$points = $this->number( $row, 'points', $label );
+		if ( null !== $points && $points < 0 ) {
+			$points = $this->invalid( $label, (string) $points );
+		}
+		return null === $name ? null : array(
+			'name'     => $name,
+			'category' => $this->text( $row, 'category' ),
+			'points'   => $points,
+			'url'      => $this->url( $row, 'url', __( 'Address', 'omnievent' ) ),
+		);
+	}
+
+	/**
+	 * Reads the number of participants.
+	 *
+	 * @param array $data Values.
+	 * @return array|null
+	 */
+	private function participants( array $data ) {
+		$min  = $this->integer( $data, 'participantsMin', __( 'Participants, at least', 'omnievent' ) );
+		$max  = $this->integer( $data, 'participantsMax', __( 'Participants, at most', 'omnievent' ) );
+		$year = $this->integer( $data, 'participantsYear', __( 'Counted in the edition of', 'omnievent' ), 1 );
+		if ( null === $min && null === $max ) {
+			return null;
+		}
+		if ( null !== $min && null !== $max && $max < $min ) {
+			$this->problem( __( 'The highest number of participants is below the lowest, so both were left out.', 'omnievent' ) );
+			return null;
+		}
+		return array(
+			'min'  => $min,
+			'max'  => $max,
+			'year' => $year,
+		);
+	}
+
+	/**
+	 * Reads the answer to a yes or no question.
+	 *
+	 * @param array  $data Values.
+	 * @param string $key  Key.
+	 * @return bool|null Null when it was not answered.
+	 */
+	private function yes_no( array $data, $key ) {
+		$answer = $this->text( $data, $key );
+		return null === $answer ? null : 'yes' === $answer;
+	}
+
+	/**
 	 * Builds a program item.
 	 *
 	 * @param array $row Values.
 	 * @return array|null
 	 */
 	private function schedule_item( array $row ) {
-		$name  = $this->required( $row, 'name', __( 'Program', 'omnievent' ) );
-		$start = $this->instant( $row, 'startTime', __( 'From', 'omnievent' ) );
-		$end   = $this->instant( $row, 'endTime', __( 'Until', 'omnievent' ) );
-		if ( null === $name ) {
+		$name       = $this->required( $row, 'name', __( 'Program', 'omnievent' ) );
+		$start      = $this->instant( $row, 'startTime', __( 'From', 'omnievent' ) );
+		$end        = $this->instant( $row, 'endTime', __( 'Until', 'omnievent' ) );
+		$applies_to = $this->applies_to( $row );
+		if ( null === $name || false === $applies_to ) {
 			return null;
 		}
 		if ( null === $start ) {
@@ -499,10 +762,12 @@ class Event_Builder {
 		}
 		return array(
 			'name'        => $name,
+			'type'        => $this->text( $row, 'type' ),
 			'startTime'   => $start,
 			'endTime'     => $end,
 			'location'    => array( 'name' => $this->text( $row, 'place' ) ),
 			'description' => $this->text( $row, 'description' ),
+			'appliesTo'   => $applies_to,
 		);
 	}
 
@@ -534,6 +799,7 @@ class Event_Builder {
 		return array(
 			'id'          => $id,
 			'name'        => $name,
+			'type'        => $this->text( $row, 'type' ),
 			'description' => $this->text( $row, 'description' ),
 			'variants'    => $variants,
 			'offers'      => null === $price ? array() : array(

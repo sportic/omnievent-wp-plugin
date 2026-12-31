@@ -176,8 +176,12 @@
 	}
 
 	function rowTitle( group, row ) {
-		const named = group.fields.find( ( field ) => field.key === 'name' ) || group.fields.find( ( field ) => field.type === 'text' );
-		const parts = [ row[ named.key ], row.price && row.price + ' ' + ( data.currency || '' ), row.amount ];
+		const [ first ] = group.fields;
+		let name = row.name || row.title;
+		if ( ! name && first.key !== 'price' ) {
+			name = first.type === 'select' ? first.options[ row[ first.key ] ] : row[ first.key ] || row.distance;
+		}
+		const parts = [ name, row.price && row.price + ' ' + ( data.currency || '' ), row.amount ];
 		return parts.filter( ( part, index ) => part && parts.indexOf( part ) === index ).join( ', ' ) || labels.noName;
 	}
 

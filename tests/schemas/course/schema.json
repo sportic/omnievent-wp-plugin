@@ -45,6 +45,24 @@
         ]
       }
     },
+    "profile": {
+      "description": "How hilly the course is, in the view of the organizer.",
+      "type": "string",
+      "enum": [
+        "flat",
+        "rolling",
+        "hilly",
+        "mountainous"
+      ]
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "description": "Landscape along the course. Known values: urban, countryside, forest, mountain, lake, river, seaside, desert, park, historic. Readers accept values that are not listed.",
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "elevationGain": {
       "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/length"
     },
@@ -79,12 +97,12 @@
         ],
         "properties": {
           "body": {
-            "description": "Such as World Athletics, AIMS or ITRA.",
+            "description": "Such as World Athletics or AIMS.",
             "type": "string",
             "minLength": 1
           },
           "value": {
-            "description": "Certificate number, label or points.",
+            "description": "Certificate number or label, such as Gold. Points belong in qualifiesFor of the race.",
             "type": "string"
           },
           "url": {

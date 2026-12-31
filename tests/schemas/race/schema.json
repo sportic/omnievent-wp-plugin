@@ -39,6 +39,13 @@
       "description": "Such as Trail running or Road cycling.",
       "type": "string"
     },
+    "sportType": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/sportType"
+    },
+    "competitive": {
+      "description": "True when results are ranked, false for a run without ranking.",
+      "type": "boolean"
+    },
     "distance": {
       "description": "Total distance. Leave out for races defined by time.",
       "allOf": [
@@ -87,6 +94,14 @@
     },
     "location": {
       "description": "Start area, only when it differs from the event.",
+      "allOf": [
+        {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/place"
+        }
+      ]
+    },
+    "finishLocation": {
+      "description": "Finish area, when it is not where the race starts.",
       "allOf": [
         {
           "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/place"
@@ -143,6 +158,17 @@
           },
           "distance": {
             "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/length"
+          },
+          "waterType": {
+            "description": "For swimming legs.",
+            "type": "string",
+            "enum": [
+              "sea",
+              "lake",
+              "river",
+              "canal",
+              "pool"
+            ]
           },
           "course": {
             "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/course/schema.json"
@@ -211,6 +237,149 @@
           "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/duration"
         }
       ]
+    },
+    "aidStations": {
+      "description": "Aid stations in order, without the finish.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "distance": {
+            "description": "Distance from the start.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/length"
+              }
+            ]
+          },
+          "provides": {
+            "type": "array",
+            "items": {
+              "description": "What is available. Known values: water, sportsDrink, food, hotFood, medical, toilets, dropBag. Readers accept values that are not listed.",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "name"
+            ]
+          },
+          {
+            "required": [
+              "distance"
+            ]
+          }
+        ]
+      }
+    },
+    "aidStationCount": {
+      "description": "Number of aid stations, when they are not listed one by one.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "rule"
+        ],
+        "properties": {
+          "name": {
+            "description": "Such as Survival blanket or Poles.",
+            "type": "string",
+            "minLength": 1
+          },
+          "rule": {
+            "type": "string",
+            "enum": [
+              "mandatory",
+              "recommended",
+              "allowed",
+              "prohibited"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "translations": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/translations"
+          }
+        }
+      }
+    },
+    "pacers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "targetTime"
+        ],
+        "properties": {
+          "targetTime": {
+            "description": "Finish time the pacer runs for.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/duration"
+              }
+            ]
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "type": "array",
+      "items": {
+        "description": "Who the race is set up for, besides runners on foot. Known values: wheelchair, handcycle, offRoadWheelchair, visuallyImpaired, stroller. Readers accept values that are not listed.",
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "dogsAllowed": {
+      "description": "Whether participants may bring a dog.",
+      "type": "boolean"
+    },
+    "qualifiesFor": {
+      "description": "Races and rankings for which a result here counts.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "description": "Such as Boston Marathon, UTMB Index or ITRA.",
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "description": "Such as 100K.",
+            "type": "string"
+          },
+          "points": {
+            "type": "number",
+            "minimum": 0
+          },
+          "url": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/url"
+          }
+        }
+      }
+    },
+    "participantRange": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/participantRange"
     },
     "capacity": {
       "description": "Places in the race.",

@@ -75,7 +75,7 @@ class Events {
 	 */
 	public static function data( $post_id ) {
 		$data = get_post_meta( $post_id, self::DATA, true );
-		return is_array( $data ) ? $data : array();
+		return is_array( $data ) ? self::upgrade( $data ) : array();
 	}
 
 	/**
@@ -85,7 +85,46 @@ class Events {
 	 * @param array $data    Values, not slashed.
 	 */
 	public static function save( $post_id, array $data ) {
-		update_post_meta( $post_id, self::DATA, wp_slash( Fields::sanitize( $data, Fields::all() ) ) );
+		update_post_meta( $post_id, self::DATA, wp_slash( Fields::sanitize( self::upgrade( $data ), Fields::all() ) ) );
+	}
+
+	/**
+	 * Brings values saved by an older version up to date.
+	 *
+	 * Version 1.0.0 had equipment as a type of requirement. It is a list of its own now.
+	 *
+	 * @param array $data Values.
+	 * @return array
+	 */
+	private static function upgrade( array $data ) {
+		if ( ! isset( $data['races'] ) || ! is_array( $data['races'] ) ) {
+			return $data;
+		}
+		foreach ( $data['races'] as $index => $race ) {
+			if ( ! isset( $race['requirements'] ) || ! is_array( $race['requirements'] ) ) {
+				continue;
+			}
+			$requirements = array();
+			$equipment    = array();
+			foreach ( $race['requirements'] as $row ) {
+				if ( ! isset( $row['type'] ) || 'equipment' !== $row['type'] ) {
+					$requirements[] = $row;
+					continue;
+				}
+				$equipment[] = array(
+					'name'        => empty( $row['description'] ) ? __( 'Equipment', 'omnievent' ) : $row['description'],
+					'rule'        => empty( $row['optional'] ) ? 'mandatory' : 'recommended',
+					'description' => isset( $row['url'] ) ? $row['url'] : '',
+				);
+			}
+			if ( $equipment ) {
+				$existing = isset( $race['equipment'] ) && is_array( $race['equipment'] ) ? $race['equipment'] : array();
+
+				$data['races'][ $index ]['requirements'] = $requirements;
+				$data['races'][ $index ]['equipment']    = array_merge( $existing, $equipment );
+			}
+		}
+		return $data;
 	}
 
 	/**
